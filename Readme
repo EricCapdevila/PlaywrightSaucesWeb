@@ -1,0 +1,18 @@
+
+
+npx playwright test -> runs all tests on all browser in one worker, so sequentially
+npx playwright test --workers 3 -> 3 or more, so that all the tests are run sooner.
+npx playwright test ./tests/example.spec.js -> runs only a specific file, multiple files can be added like this at once
+npx playwright test example -> runs the files with the word "example" on them
+npx playwright test -g "homepage has Playwright in title" -> runs tests where the title includes the string specified
+npx playwright test --project=chromium -> runs tests only in one browser
+npx playwright test --headed -> to actually see the browser pop up, all the commands are headless by default
+npx playwright test --debug -> headed always. It stops after each step, so you can debug
+
+combined example:
+npx playwright test ./tests/example.spec.js:21 --debug -> debug from line 21 of the test file
+
+
+en los tests:
+getByRole  -> siempre que se pueda, ya quen no depende del css
+locator -> depende de css, si cambia algo desde front end el test se rompe
